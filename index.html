@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FnShiftDelete | Stevan Glavaški</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"></noscript>
+
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+
+<!-- Subtle ambient matrix canvas -->
+<canvas id="matrix" aria-hidden="true"></canvas>
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+    <a href="#about" class="mobile-brand">
+        <span class="brand-dot"></span>
+        <span>FnShiftDelete</span>
+    </a>
+    <div class="mobile-actions">
+        <span class="nav-clock" id="mobile-clock">00:00:00</span>
+        <button class="icon-btn" id="menu-icon" type="button" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<div class="workspace">
+
+    <!-- Left Sidebar Workstation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <div class="avatar-ring">
+                <img src="img/perfil/face2.png" alt="Stevan Glavaški" decoding="async">
+            </div>
+            <div class="sidebar-identity">
+                <span class="sys-tag">// ROOT WORKSTATION</span>
+                <h2>Stevan Glavaški</h2>
+                <p>IT Graduate &amp; Technician<br></p>
+            </div>
+
+            <div class="sidebar-socials">
+                <a href="https://github.com/GnuWorm32o5" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/stevan-glavaski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://linktr.ee/stiv021" target="_blank" rel="noopener noreferrer" aria-label="Linktree" title="Linktree"><i class="fa-solid fa-tree"></i></a>
+                <a href="https://www.instagram.com/budi_brzzz_stevane/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/Glavaski7" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://motobike-becej.great-site.net/?i=1" target="_blank" rel="noopener noreferrer" aria-label="Motobike Bečej" title="Motobike Bečej"><i class="fa-solid fa-bicycle"></i></a>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+            <a href="#about" class="nav-item active" data-section="about">
+                <span class="nav-num">01</span>
+                <span>About &amp; Terminal</span>
+            </a>
+            <a href="#experience" class="nav-item" data-section="experience">
+                <span class="nav-num">02</span>
+                <span>Experience</span>
+            </a>
+            <a href="#projects" class="nav-item" data-section="projects">
+                <span class="nav-num">03</span>
+                <span>Projects</span>
+                <span class="nav-pill">14</span>
+            </a>
+            <a href="#certifications" class="nav-item" data-section="certifications">
+                <span class="nav-num">04</span>
+                <span>Certifications</span>
+            </a>
+            <a href="#utilities" class="nav-item" data-section="utilities">
+                <span class="nav-num">05</span>
+                <span>Utilities</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-row">
+                <span class="live-dot"></span>
+                <span>CET / Belgrade</span>
+                <span class="nav-clock" id="nav-clock">00:00:00</span>
+            </div>
+
+            <div class="bg-toggle-row">
+                <span class="bg-label">Matrix FX</span>
+                <button class="chip-btn active" id="matrix-toggle" type="button">ON</button>
+            </div>
+
+            <a href="mailto:stevanglavaskii@gmail.com" class="primary-btn full-width">
+                <i class="fa-solid fa-terminal"></i> Contact Me
+            </a>
+        </div>
+    </aside>
+
+    <!-- Right Main Content Area -->
+    <main class="main-panel">
+
+        <!-- 01 ABOUT & TERMINAL -->
+        <section id="about" class="panel-section">
+            <div class="section-head">
+                <span class="eyebrow">01 // OVERVIEW &amp; SHELL</span>
+                <h1>Hi, I'm <span class="gradient-text" id="typing-text">Stevan</span></h1>
+                <p class="lead">IT Graduate &amp; pc hardware + gaming console technician. On course to become a DevOps engineer.</p>
+            </div>
+
+            <div class="hero-grid">
+                <!-- Identity & THM Card -->
+                <div class="glass-card identity-card">
+                    <div class="card-kicker">PROFILE &amp; LIVE BADGE</div>
+                    <h3>System Profile</h3>
+                    <p>I have been doing practical desktop software in Python &amp; Java, clean web interfaces, hardware and console diagnostics, and offensive/defensive security fundamentals.</p>
+
+                    <div class="tryhackme">
+                        <iframe class="tryhackme1"
+                            data-src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=5710620"
+                            title="TryHackMe Badge"
+                            loading="lazy"
+                            scrolling="no"></iframe>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="ghost-btn danger-outline" id="warning" type="button" title="Don't click this">
+                            <i class="fa-solid fa-skull-crossbones"></i> My darkest secrets
+                        </button>
+                        <a href="/snake_game.html" class="ghost-btn">
+                            <i class="fa-solid fa-gamepad"></i> Secret Mini-Game
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Terminal -->
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span class="t-dot p1"></span>
+                        <span class="t-dot p2"></span>
+                        <span class="t-dot p3"></span>
+                        <span class="t-title">root@FnShiftDelete:~</span>
+                        <div class="terminal-quick-cmds">
+                            <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                            <button type="button" class="term-chip" data-cmd="skills">skills</button>
+                            <button type="button" class="term-chip" data-cmd="certs">certs</button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+
+                        <div class="terminal-line">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cmd" id="cmd1"></span>
+                        </div>
+                        <div class="static-output" id="out1"></div>
+
+                        <div class="terminal-line">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cmd" id="cmd2"></span>
+                        </div>
+                        <div class="static-output" id="out2"></div>
+
+                        <div class="terminal-line">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cmd" id="cmd3"></span>
+                        </div>
+                        <div class="static-output" id="out3"></div>
+
+                        <div class="terminal-line">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cmd" id="cmd4"></span>
+                        </div>
+                        <div class="static-output" id="out4"></div>
+
+                        <div class="terminal-divider" id="divider" style="display:none"></div>
+
+                        <div class="terminal-line" id="hashcat-line" style="display:none">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cmd" id="cmd5"></span>
+                        </div>
+                        <div class="static-output dim" id="hc1" style="display:none">Hashcat v6.2.6 starting... Dictionary attack mode</div>
+                        <div class="static-output dim" id="hc2" style="display:none">Hash: 5f4dcc3b5aa765d61d8327deb882cf99 (MD5)</div>
+                        <div class="static-output dim" id="hc3" style="display:none">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</div>
+
+                        <div id="crack-output"></div>
+
+                        <div class="terminal-line blink-line">
+                            <span class="prompt">root@FnShiftDelete:~$</span>
+                            <span class="cursor-block">&#9608;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 EXPERIENCE -->
+        <section id="experience" class="panel-section">
+            <div class="section-head">
+                <span class="eyebrow">02 // CORE DOMAINS</span>
+                <h2>Experience &amp; Stack</h2>
+            </div>
+
+            <div class="exp-layout">
+                <div class="exp-grid">
+                    <div class="glass-card exp-card">
+                        <div class="tech-icons">
+                            <i class="fa-brands fa-html5"></i>
+                            <i class="fa-brands fa-css"></i>
+                            <i class="fa-brands fa-js"></i>
+                            <i class="fa-brands fa-bootstrap"></i>
+                        </div>
+                        <h3>Frontend Development</h3>
+                        <p>I have experience using HTML, CSS, JavaScript and Bootstrap for building, developing and designing responsive websites.</p>
+                    </div>
+
+                    <div class="glass-card exp-card">
+                        <div class="tech-icons">
+                            <i class="fa-brands fa-java"></i>
+                            <i class="fa-solid fa-database"></i>
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <h3>Backend &amp; Desktop</h3>
+                        <p>Built full GUI applications using Java Swing with MySQL databases, tinkered with Android Studio in Java, and currently expanding Python &amp; Tkinter software.</p>
+                    </div>
+
+                    <div class="glass-card exp-card">
+                        <div class="tech-icons">
+                            <i class="fa-brands fa-redhat"></i>
+                            <i class="fa-solid fa-virus"></i>
+                            <i class="fa-solid fa-network-wired"></i>
+                            <i class="fa-solid fa-shield"></i>
+                            <i class="fa-solid fa-key"></i>
+                            <i class="fa-solid fa-flag"></i>
+                        </div>
+                        <h3>Cybersecurity</h3>
+                        <p>I have dived into cybersecurity and linux foundations through TryHackMe and HackTheBox hands on labs, with focus on ethical hacking using kali linux tools, networking and python shell scripting.</p>
+                    </div>
+
+                    <div class="glass-card exp-card">
+                        <div class="tech-icons">
+                            <i class="fa-brands fa-windows"></i>
+                            <i class="fa-brands fa-linux"></i>
+                            <i class="fa-solid fa-brain"></i>
+                            <i class="fa-brands fa-square-git"></i>
+                            <i class="fa-solid fa-hammer"></i>
+                        </div>
+                        <h3>Systems &amp; Hardware</h3>
+                        <p>Comfortable working with both Windows and Linux environments, version control, and PC hardware and console servicing &amp; troubleshooting.</p>
+                    </div>
+                    
+                    <div class="glass-card exp-card">
+                        <div class="tech-icons">
+                            <i class="fa-brands fa-docker"></i>
+                            <i class="fa-brands fa-jenkins"></i>
+                            <i class="fa-solid fa-cloud"></i>
+                            <i class="fa-brands fa-aws"></i>
+                        </div>
+                        <h3>DevOps</h3>
+                        <p>I am currently pursuing this career training path at KodeKloud.</p>
+                    </div>
+                    
+                <div class="exp-portrait">
+                    <img src="img/perfil/face.png" alt="Stevan Glavaški" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 PROJECTS (WITH FILTER & SEARCH) -->
+        <section id="projects" class="panel-section">
+            <div class="section-head">
+                <span class="eyebrow">03 // LAB &amp; BUILD ARCHIVE</span>
+                <h2>Recent Projects</h2>
+            </div>
+
+            <div class="projects-toolbar">
+                <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects">
+                    <button type="button" class="filter-pill active" data-filter="all">All (14)</button>
+                    
+                    <button type="button" class="filter-pill" data-filter="devops">DevOps</button>
+                    <button type="button" class="filter-pill" data-filter="python">Python &amp; Desktop</button>
+                    <button type="button" class="filter-pill" data-filter="security">Cyber &amp; Games</button>
+                    <button type="button" class="filter-pill" data-filter="web">Web &amp; Mobile</button>
+                </div>
+
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+
+                <article class="project-card" data-category="python">
+                    <div class="project-thumb">
+                        <img src="/img/tech/py.png" alt="Accounting Software" loading="lazy" decoding="async">
+                        <span class="project-tag">PYTHON / TKINTER</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Accounting Software</h3>
+                        <p>My current flagship project — a modern accounting application built with Python and Tkinter, designed to bring simplicity and efficiency to everyday financial management.</p>
+                        <span class="ghost-btn disabled">/ Abandoned project /</span>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="security">
+                    <div class="project-thumb">
+                        <img src="/img/tech/cybersec.jpg" alt="Cybersecurity" loading="lazy" decoding="async">
+                        <span class="project-tag">PYTHON / SECURITY</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Cybersecurity</h3>
+                        <p>A growing collection of Python-based cybersecurity tools and scripts developed as part of my learning journey. Currently featuring a password strength checker and a Caesar cypher programme.</p>
+                        <a href="https://github.com/GnuWorm32o5" target="_blank" rel="noopener noreferrer" class="ghost-btn">Github Repo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="security">
+                    <div class="project-thumb">
+                        <img src="/img/tech/pygame.png" alt="Snake game" loading="lazy" decoding="async">
+                        <span class="project-tag">PYTHON / PYGAME</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Snake game</h3>
+                        <p>A classic Snake game built using Python and Pygame, exploring game loops, event handling, real-time rendering, collision detection, score tracking, and game states.</p>
+                        <a href="https://github.com/GnuWorm32o5/SnakePyGame" target="_blank" rel="noopener noreferrer" class="ghost-btn">Github Repo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="python">
+                    <div class="project-thumb">
+                        <img src="/img/tech/py.png" alt="Basic Py Logic" loading="lazy" decoding="async">
+                        <span class="project-tag">PYTHON / ALGORITHMS</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Basic Py Logic</h3>
+                        <p>A growing collection of Python mini-projects featuring a bill calculator, Rock Paper Scissors, Tic Tac Toe, anagram detection, palindrome checking, and word frequency counter.</p>
+                        <a href="https://github.com/GnuWorm32o5/Python_Begginer_Projects" target="_blank" rel="noopener noreferrer" class="ghost-btn">Github Repo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="security">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/matrix.jpg" alt="This Website" loading="lazy" decoding="async">
+                        <span class="project-tag">PORTFOLIO / MINI-GAME</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>This Website</h3>
+                        <p>A personal portfolio built from scratch using HTML, CSS and JavaScript, featuring a Matrix rain background, live terminal simulation, utilities, and a hidden mini-game.</p>
+                        <a href="/snake_game.html" class="ghost-btn">Secret Mini-Game</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/tech/android.jpg" alt="MultiConvertor" loading="lazy" decoding="async">
+                        <span class="project-tag">ANDROID / JAVA</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>MultiConvertor</h3>
+                        <p>A WebView-based Android application remake built in Android Studio using Java, grouping multiple trusted file and media conversion tools into one convenient mobile app.</p>
+                        <a href="https://github.com/GnuWorm32o5/MultiConvertor2.0-2025" target="_blank" rel="noopener noreferrer" class="ghost-btn">Github Repo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="python">
+                    <div class="project-thumb">
+                        <img src="/img/tech/java.png" alt="Bus Management Software" loading="lazy" decoding="async">
+                        <span class="project-tag">JAVA SWING / MYSQL</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Bus Management Software</h3>
+                        <p>A full-featured desktop application built with Java Swing and MySQL, featuring role-based access control, driver and bus management, schedule planning, and dynamic tables.</p>
+                        <a href="https://github.com/GnuWorm32o5/BusManagementJavaxSwing" target="_blank" rel="noopener noreferrer" class="ghost-btn">Github Repo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/tech/javascript.jpg" alt="To-Do List" loading="lazy" decoding="async">
+                        <span class="project-tag">JAVASCRIPT / DOM</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>To-Do List</h3>
+                        <p>A responsive and interactive to-do list application built with JavaScript, focusing on DOM manipulation and user experience. Add, complete, and delete tasks in real time.</p>
+                        <a href="/websites/To-Do-List-Javascript-master/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/motobike.png" alt="Motobike website" loading="lazy" decoding="async">
+                        <span class="project-tag">LIVE CLIENT SITE</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Motobike website</h3>
+                        <p>A fully functional business website built and deployed for Motobike Bečej d.o.o — live, maintained and serving real customers.</p>
+                        <a href="https://motobike-becej.great-site.net/" target="_blank" rel="noopener noreferrer" class="ghost-btn">Live</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/realestate1.0png.png" alt="Real Estate Website" loading="lazy" decoding="async">
+                        <span class="project-tag">WEB DESIGN</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Real Estate Website</h3>
+                        <p>A clean and modern real estate showcase website designed to present property listings in a professional and visually appealing way.</p>
+                        <a href="/websites/RealEstate1.0/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/racing-club.png" alt="Racing Website" loading="lazy" decoding="async">
+                        <span class="project-tag">WEB DESIGN</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Racing Website</h3>
+                        <p>A visually dynamic racing-themed website built as part of the book "Practical Web Design" by Philippe Hong.</p>
+                        <a href="/websites/Racing-Club-Events&Tickets-HTML-CSS-JS/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/rymo.png" alt="Clothing Website" loading="lazy" decoding="async">
+                        <span class="project-tag">E-COMMERCE DEMO</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Clothing Website</h3>
+                        <p>A modern e-commerce style website designed to represent a clothing brand's online presence.</p>
+                        <a href="/websites/Ryno.Clothesstore/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/firstporfolio.png" alt="Portfolio Website" loading="lazy" decoding="async">
+                        <span class="project-tag">MILESTONE DEMO</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Portfolio Website</h3>
+                        <p>My first demo portfolio website — where it all started. A milestone project that marked the beginning of my web development journey.</p>
+                        <a href="/websites/Portfolio-Respo/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web">
+                    <div class="project-thumb">
+                        <img src="/img/sitesimg/dunk.png" alt="Shoestore Website" loading="lazy" decoding="async">
+                        <span class="project-tag">STOREFRONT DEMO</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Shoestore Website</h3>
+                        <p>A sleek online storefront concept designed for a shoe retailer, focusing on clean layout and product presentation.</p>
+                        <a href="/websites/Air-Shoes/index.html" class="ghost-btn">Demo</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 04 CERTIFICATIONS -->
+        <section id="certifications" class="panel-section">
+            <div class="section-head">
+                <span class="eyebrow">04 // CREDENTIALS &amp; PATHS</span>
+                <h2>Certifications</h2>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="cert-info">
+                        <h3>Bachelor's degree in Information Technology</h3>
+                        <span class="cert-issuer">Fakultet za ekonomiju i inženjerski menadžment — Serbia</span>
+                        <span class="cert-date">Graduated in 2020</span>
+                    </div>
+                    <span class="cert-badge earned">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-database"></i></div>
+                    <div class="cert-info">
+                        <h3>SQL</h3>
+                        <span class="cert-issuer">Online Kursevi Programiranja</span>
+                        <span class="cert-date">October 2023</span>
+                    </div>
+                    <span class="cert-badge earned">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="cert-info">
+                        <h3>Pre Security Learning Path</h3>
+                        <span class="cert-issuer">TryHackMe</span>
+                        <span class="cert-date">November 2025</span>
+                    </div>
+                    <span class="cert-badge earned">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
+                    <div class="cert-info">
+                        <h3>Introduction to Python</h3>
+                        <span class="cert-issuer">Coddy.tech</span>
+                        <span class="cert-date">January 2026</span>
+                    </div>
+                    <span class="cert-badge earned">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
+                    <div class="cert-info">
+                        <h3>Python Fundamentals</h3>
+                        <span class="cert-issuer">Coddy.tech</span>
+                        <span class="cert-date">March 2026</span>
+                    </div>
+                    <span class="cert-badge earned">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div class="cert-info">
+                        <h3>DevOps 12 step methodology</h3>
+                        <span class="cert-issuer">KodeKloud</span>
+                        <span class="cert-date">December 2026</span>
+                    </div>
+                    <span class="cert-badge in-progress">Earned</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div class="cert-info">
+                        <h3>Cyber Security 101</h3>
+                        <span class="cert-issuer">TryHackMe</span>
+                        <span class="cert-date">In progress...</span>
+                    </div>
+                    <span class="cert-badge in-progress">In Progress</span>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div class="cert-info">
+                        <h3>DevOps Pre-Requisite Course</h3>
+                        <span class="cert-issuer">KodeKloud</span>
+                        <span class="cert-date">In progress...</span>
+                    </div>
+                    <span class="cert-badge in-progress">In Progress</span>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 05 UTILITIES -->
+        <section id="utilities" class="panel-section">
+            <div class="section-head">
+                <span class="eyebrow">05 // BROWSER &amp; SECURITY TOOLS</span>
+                <h2>Utilities</h2>
+            </div>
+
+            <div class="utilities-grid">
+
+                <!-- IP address checker -->
+                <div class="utility-card" id="ip-checker">
+                    <div class="utility-header">
+                        <span class="utility-icon"><i class="fa-solid fa-network-wired"></i></span>
+                        <div>
+                            <h3 class="utility-title">What's Your IP?</h3>
+                            <span class="utility-sub">On-demand digital footprint check</span>
+                        </div>
+                    </div>
+                    <div class="utility-body">
+                        <div class="ip-display">
+                            <span class="ip-label">IPv4</span>
+                            <span class="ip-value" id="ip-value">click Check IP</span>
+                        </div>
+                        <div class="ip-display">
+                            <span class="ip-label">Location</span>
+                            <span class="ip-value" id="ip-location">&mdash;</span>
+                        </div>
+                        <div class="ip-display">
+                            <span class="ip-label">ISP</span>
+                            <span class="ip-value" id="ip-isp">&mdash;</span>
+                        </div>
+                        <div class="pw-gen-btns">
+                            <button class="primary-btn small" id="check-ip-btn" type="button">Check IP</button>
+                            <button class="ghost-btn small" id="copy-ip-btn" type="button">Copy IP</button>
+                        </div>
+
+                        <div class="hibp-box">
+                            <p>Check if your email has appeared in a known data breach.</p>
+                            <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer" class="ghost-btn small">
+                                Check HIBP &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Strength Checker & Generator -->
+                <div class="utility-card">
+                    <div class="utility-header">
+                        <span class="utility-icon"><i class="fa-solid fa-key"></i></span>
+                        <div>
+                            <h3 class="utility-title">Password Lab</h3>
+                            <span class="utility-sub">Local entropy check &amp; CSPRNG generator</span>
+                        </div>
+                    </div>
+                    <div class="utility-body">
+                        <div class="pw-input-wrap">
+                            <input type="password" id="pw-input" class="pw-input" placeholder="Type a password...">
+                            <button class="pw-toggle" id="pw-toggle" type="button" aria-label="Show or hide password">&#128065;</button>
+                        </div>
+                        <div class="pw-bar-wrap">
+                            <div class="pw-bar" id="pw-bar"></div>
+                        </div>
+                        <div class="pw-label" id="pw-label">&mdash;</div>
+                        <div class="pw-checks" id="pw-checks">
+                            <div class="pw-check" id="chk-length">&#10007; At least 8 characters</div>
+                            <div class="pw-check" id="chk-upper">&#10007; Uppercase letter</div>
+                            <div class="pw-check" id="chk-lower">&#10007; Lowercase letter</div>
+                            <div class="pw-check" id="chk-number">&#10007; Number</div>
+                            <div class="pw-check" id="chk-special">&#10007; Special character (!@#$...)</div>
+                        </div>
+
+                        <div class="pw-divider">&mdash; or generate one (20 chars) &mdash;</div>
+                        <div class="pw-gen-wrap">
+                            <div class="pw-generated" id="pw-generated">Click generate to get a password</div>
+                            <div class="pw-gen-btns">
+                                <button class="primary-btn small" id="pw-gen-btn" type="button">Generate</button>
+                                <button class="ghost-btn small" id="pw-copy-btn" type="button">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Agent Checker -->
+                <div class="utility-card">
+                    <div class="utility-header">
+                        <span class="utility-icon"><i class="fa-solid fa-fingerprint"></i></span>
+                        <div>
+                            <h3 class="utility-title">User Agent</h3>
+                            <span class="utility-sub">What are you browsing with?</span>
+                        </div>
+                    </div>
+                    <div class="utility-body">
+                        <div class="ip-display">
+                            <span class="ip-label">Browser</span>
+                            <span class="ip-value" id="ua-browser">&mdash;</span>
+                        </div>
+                        <div class="ip-display">
+                            <span class="ip-label">OS</span>
+                            <span class="ip-value" id="ua-os">&mdash;</span>
+                        </div>
+                        <div class="ip-display">
+                            <span class="ip-label">Device</span>
+                            <span class="ip-value" id="ua-device">&mdash;</span>
+                        </div>
+                        <div class="ip-display">
+                            <span class="ip-label">Language</span>
+                            <span class="ip-value" id="ua-lang">&mdash;</span>
+                        </div>
+                        <div class="ip-display raw-ua-row">
+                            <span class="ip-label">Raw UA</span>
+                            <span class="ip-value raw-ua" id="ua-raw">&mdash;</span>
+                        </div>
+                        <button class="ghost-btn small" id="copy-ua-btn" type="button">Copy Raw UA</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; All Rights Reserved | Stevan Glavaški 2026 &copy;</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Music Player Dock -->
+<div class="music-player" id="music-player">
+    <div class="player-info">
+        <div class="player-icon">&#9835;</div>
+        <div class="song-marquee">
+            <span id="song-name">A$AP - skyl1ne</span>
+        </div>
+    </div>
+
+    <div class="player-controls">
+        <button class="player-btn" id="prev-btn" type="button" title="Previous">&#9664;&#9664;</button>
+        <button class="player-btn play-btn" id="play-btn" type="button" title="Play/Pause">&#9654;</button>
+        <button class="player-btn" id="next-btn" type="button" title="Next">&#9654;&#9654;</button>
+    </div>
+
+    <div class="player-progress-wrap">
+        <span class="time-label" id="current-time">0:00</span>
+        <input type="range" class="player-progress" id="progress-bar" value="0" min="0" max="100" step="0.1" aria-label="Seek audio">
+        <span class="time-label" id="total-time">0:00</span>
+    </div>
+
+    <div class="player-volume">
+        <span class="vol-icon" id="vol-icon">&#128266;</span>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+    </div>
+</div>
+
+<audio id="audio-player" preload="none"></audio>
+
+<script src="script.js" defer></script>
+</body>
+</html>
