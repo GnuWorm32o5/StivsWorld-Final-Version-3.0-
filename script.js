@@ -475,104 +475,104 @@ document.getElementById('copy-ua-btn')?.addEventListener('click', (e) => {
 });
 
 // Music Player
-const tracks = [
-    { name: "A$AP - skyl1ne", src: "/music/A$AP Rocky, $UICIDEBOY$, Denzel Curry - SKYLINE (Music Video).mp3" },
-    { name: "Gorillaz - Fl1nt Beastwood", src: "/music/Gorillaz - Clint Eastwood (Official Video).mp3" },
-    { name: "Kid Cudi - daynnite", src: "/music/Kid Cudi - Day 'N' Nite .mp3" },
-    { name: "Wiz Khalifa -med1cated", src: "/music/Wiz Khalifa - Medicated feat. Chevy Woods & Juicy J [Official Audio].mp3" },
-    { name: "The Notorious B.I.G - P4rty", src: "/music/Biggie Smalls - Party & Bullshit .mp3" },
-    { name: "*bonus* cr4sh_bandic00t", src: "/music/Crash Bandicoot OST - Main Menu.mp3" }
-];
+// const tracks = [
+//     { name: "A$AP - skyl1ne", src: "/music/A$AP Rocky, $UICIDEBOY$, Denzel Curry - SKYLINE (Music Video).mp3" },
+//     { name: "Gorillaz - Fl1nt Beastwood", src: "/music/Gorillaz - Clint Eastwood (Official Video).mp3" },
+//     { name: "Kid Cudi - daynnite", src: "/music/Kid Cudi - Day 'N' Nite .mp3" },
+//     { name: "Wiz Khalifa -med1cated", src: "/music/Wiz Khalifa - Medicated feat. Chevy Woods & Juicy J [Official Audio].mp3" },
+//     { name: "The Notorious B.I.G - P4rty", src: "/music/Biggie Smalls - Party & Bullshit .mp3" },
+//     { name: "*bonus* cr4sh_bandic00t", src: "/music/Crash Bandicoot OST - Main Menu.mp3" }
+// ];
 
-const audio = document.getElementById('audio-player');
-const playBtn = document.getElementById('play-btn');
-const prevBtn = document.getElementById('prev-btn');
-const nextBtn = document.getElementById('next-btn');
-const songName = document.getElementById('song-name');
-const progressBar = document.getElementById('progress-bar');
-const currentTimeEl = document.getElementById('current-time');
-const totalTimeEl = document.getElementById('total-time');
-const volSlider = document.getElementById('volume-slider');
-const volIcon = document.getElementById('vol-icon');
+// const audio = document.getElementById('audio-player');
+// const playBtn = document.getElementById('play-btn');
+// const prevBtn = document.getElementById('prev-btn');
+// const nextBtn = document.getElementById('next-btn');
+// const songName = document.getElementById('song-name');
+// const progressBar = document.getElementById('progress-bar');
+// const currentTimeEl = document.getElementById('current-time');
+// const totalTimeEl = document.getElementById('total-time');
+// const volSlider = document.getElementById('volume-slider');
+// const volIcon = document.getElementById('vol-icon');
 
-let currentTrack = 0;
-let isPlaying = false;
+// let currentTrack = 0;
+// let isPlaying = false;
 
-function formatTime(secs) {
-    if (!Number.isFinite(secs) || secs < 0) return '0:00';
-    const m = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
-}
+// function formatTime(secs) {
+//     if (!Number.isFinite(secs) || secs < 0) return '0:00';
+//     const m = Math.floor(secs / 60);
+//     const s = Math.floor(secs % 60);
+//     return `${m}:${s.toString().padStart(2, '0')}`;
+// }
 
-function loadTrack(idx) {
-    if (!audio) return;
-    audio.src = tracks[idx].src;
-    if (songName) songName.textContent = tracks[idx].name;
-    if (volSlider) audio.volume = parseFloat(volSlider.value);
-}
+// function loadTrack(idx) {
+//     if (!audio) return;
+//     audio.src = tracks[idx].src;
+//     if (songName) songName.textContent = tracks[idx].name;
+//     if (volSlider) audio.volume = parseFloat(volSlider.value);
+// }
 
-function playTrack() {
-    if (!audio) return;
-    audio.play().catch(() => {});
-    isPlaying = true;
-    if (playBtn) playBtn.innerHTML = '&#9646;&#9646;';
-}
+// function playTrack() {
+//     if (!audio) return;
+//     audio.play().catch(() => {});
+//     isPlaying = true;
+//     if (playBtn) playBtn.innerHTML = '&#9646;&#9646;';
+// }
 
-function pauseTrack() {
-    if (!audio) return;
-    audio.pause();
-    isPlaying = false;
-    if (playBtn) playBtn.innerHTML = '&#9654;';
-}
+// function pauseTrack() {
+//     if (!audio) return;
+//     audio.pause();
+//     isPlaying = false;
+//     if (playBtn) playBtn.innerHTML = '&#9654;';
+// }
 
-playBtn?.addEventListener('click', () => (isPlaying ? pauseTrack() : playTrack()));
-prevBtn?.addEventListener('click', () => {
-    currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
-    loadTrack(currentTrack);
-    playTrack();
-});
-nextBtn?.addEventListener('click', () => {
-    currentTrack = (currentTrack + 1) % tracks.length;
-    loadTrack(currentTrack);
-    playTrack();
-});
+// playBtn?.addEventListener('click', () => (isPlaying ? pauseTrack() : playTrack()));
+// prevBtn?.addEventListener('click', () => {
+//     currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+//     loadTrack(currentTrack);
+//     playTrack();
+// });
+// nextBtn?.addEventListener('click', () => {
+//     currentTrack = (currentTrack + 1) % tracks.length;
+//     loadTrack(currentTrack);
+//     playTrack();
+// });
 
-audio?.addEventListener('ended', () => {
-    currentTrack = (currentTrack + 1) % tracks.length;
-    loadTrack(currentTrack);
-    playTrack();
-});
+// audio?.addEventListener('ended', () => {
+//     currentTrack = (currentTrack + 1) % tracks.length;
+//     loadTrack(currentTrack);
+//     playTrack();
+// });
 
-audio?.addEventListener('timeupdate', () => {
-    if (!audio.duration) return;
-    progressBar.value = (audio.currentTime / audio.duration) * 100;
-    currentTimeEl.textContent = formatTime(audio.currentTime);
-    totalTimeEl.textContent = formatTime(audio.duration);
-});
+// audio?.addEventListener('timeupdate', () => {
+//     if (!audio.duration) return;
+//     progressBar.value = (audio.currentTime / audio.duration) * 100;
+//     currentTimeEl.textContent = formatTime(audio.currentTime);
+//     totalTimeEl.textContent = formatTime(audio.duration);
+// });
 
-progressBar?.addEventListener('input', () => {
-    if (!audio.duration) return;
-    audio.currentTime = (progressBar.value / 100) * audio.duration;
-});
+// progressBar?.addEventListener('input', () => {
+//     if (!audio.duration) return;
+//     audio.currentTime = (progressBar.value / 100) * audio.duration;
+// });
 
-volSlider?.addEventListener('input', () => {
-    audio.volume = parseFloat(volSlider.value);
-    volIcon.textContent = audio.volume === 0 ? '🔇' : audio.volume < 0.5 ? '🔉' : '🔊';
-});
+// volSlider?.addEventListener('input', () => {
+//     audio.volume = parseFloat(volSlider.value);
+//     volIcon.textContent = audio.volume === 0 ? '🔇' : audio.volume < 0.5 ? '🔉' : '🔊';
+// });
 
-volIcon?.addEventListener('click', () => {
-    if (audio.volume > 0) {
-        volSlider.dataset.prev = volSlider.value;
-        audio.volume = 0;
-        volSlider.value = 0;
-        volIcon.textContent = '🔇';
-    } else {
-        const prev = parseFloat(volSlider.dataset.prev) || 0.7;
-        audio.volume = prev;
-        volSlider.value = prev;
-        volIcon.textContent = '🔊';
-    }
-});
+// volIcon?.addEventListener('click', () => {
+//     if (audio.volume > 0) {
+//         volSlider.dataset.prev = volSlider.value;
+//         audio.volume = 0;
+//         volSlider.value = 0;
+//         volIcon.textContent = '🔇';
+//     } else {
+//         const prev = parseFloat(volSlider.dataset.prev) || 0.7;
+//         audio.volume = prev;
+//         volSlider.value = prev;
+//         volIcon.textContent = '🔊';
+//     }
+// });
 
-loadTrack(currentTrack);
+// loadTrack(currentTrack);
