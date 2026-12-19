@@ -474,7 +474,7 @@ document.getElementById('copy-ua-btn')?.addEventListener('click', (e) => {
     });
 });
 
-// Music Player
+Music Player
 // const tracks = [
 //     { name: "A$AP - skyl1ne", src: "/music/A$AP Rocky, $UICIDEBOY$, Denzel Curry - SKYLINE (Music Video).mp3" },
 //     { name: "Gorillaz - Fl1nt Beastwood", src: "/music/Gorillaz - Clint Eastwood (Official Video).mp3" },
